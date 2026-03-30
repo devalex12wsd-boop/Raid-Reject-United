@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Raid Reject United - Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">Raid Reject United</div>
+
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="main-nav" id="mainNav">
+    <a href="index.html" >Home</a>
+    <a href="leaders.html">Leaders</a>
+    <a href="game.html" class="active">Game</a>
+    <a href="season-pass.html">Season Pass</a>
+    <a href="links.html">Links</a>
+    <a href="News.html">News</a>
+    <a href="story.html">Server Story</a>
+     <a href="Future.html">Server Future</a>
+  </nav>
+
+  <div class="coins-display">
+    <span>Coins:</span>
+    <span id="coinsValue">0</span>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">Raid Reject United - Games Hub</h1>
+
+  <!-- Game info -->
+  <section class="card game-card">
+    <div class="game-top-row">
+      <div class="game-stats">
+        <h2>Falling Blocks Escape</h2>
+        <p class="small-text">
+          Dodge falling blocks and grab powerups. Earn Season XP and coins for the Season Pass.
+        </p>
+      </div>
+<br>
+      <div class="game-stats">
+        <h2>New Game Wave Arena</h2>
+        <p class="small-text">
+         <a style="color: white;" href="Wave.html">CLICK HERE</a>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Falling Blocks Escape -->
+  <div id="escapeMode">
+    <h2 class="page-title">Falling Blocks Escape</h2>
+
+    <section class="card game-card">
+      <div class="game-top-row">
+        <div class="game-stats">
+          <p><strong>Player ID:</strong> <span id="playerIdGame">...</span></p>
+          <p>Score: <span id="score">0</span></p>
+          <p>Best Score: <span id="bestScore">0</span></p>
+          <p>Season XP: <span id="xpFromGame">0</span></p>
+          <p>Pass Level: <span id="levelFromGame">1</span> / 20</p>
+          <button id="startGameBtn" class="primary-btn">Start</button>
+          <p class="hint">
+            Dodge normal blocks, grab shields, slow‑mo, and the SONIC FALL BLOCK for a crazy speed rush and one extra hit.
+            PC: A / D or ← / → • Mobile: use the arrows below.
+          </p>
+        </div>
+
+        <div class="game-area-wrap">
+          <div id="gameArea" class="game-area">
+            <div id="playerBlock" class="player-block">
+              <span class="face">:3</span>
+            </div>
+          </div>
+
+          <div class="mobile-controls">
+            <button id="moveLeftBtn">◀</button>
+            <button id="moveRightBtn">▶</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inventory-area">
+        <h2>Inventory</h2>
+
+        <div class="inventory-row">
+          <h3>Cubes</h3>
+          <div class="inventory-items">
+            <button class="inv-btn locked" data-type="cube" data-id="defaultCube">Default Cube</button>
+            <button class="inv-btn locked" data-type="cube" data-id="otherCube1">Smile Cube</button>
+            <button class="inv-btn locked" data-type="cube" data-id="skibidCube">SKIBID CUBE</button>
+            <button class="inv-btn locked" data-type="cube" data-id="abdCube">ABD Cube</button>
+          </div>
+        </div>
+
+        <div class="inventory-row">
+          <h3>Backgrounds</h3>
+          <div class="inventory-items">
+            <button class="inv-btn locked" data-type="bg" data-id="defaultBg">Default BG</button>
+            <button class="inv-btn locked" data-type="bg" data-id="otherBg1">Light Blue BG</button>
+            <button class="inv-btn locked" data-type="bg" data-id="otherBg2">Light Green BG</button>
+          </div>
+        </div>
+
+        <p class="small-text">
+          Items unlock from Season Pass levels and can be equipped here.
+        </p>
+      </div>
+    </section>
+
+    <!-- Upgrades Shop -->
+    <section class="card">
+      <h2>Upgrades Shop</h2>
+      <p class="small-text">
+        Spend coins to unlock permanent buffs for your runs on this device.
+      </p>
+
+      <div class="inventory-row">
+        <h3>Start Shield</h3>
+        <p class="small-text">
+          Start each run with a free shield hit.
+        </p>
+        <button class="primary-btn" id="buyStartShieldBtn">
+          Buy (50 coins)
+        </button>
+        <p class="small-text">
+          Owned: <span id="startShieldLevel">0</span>
+        </p>
+      </div>
+
+      <div class="inventory-row">
+        <h3>XP Boost</h3>
+        <p class="small-text">
+          Gain +20% extra Season XP from each run.
+        </p>
+        <button class="primary-btn" id="buyXpBoostBtn">
+          Buy (80 coins)
+        </button>
+        <p class="small-text">
+          Owned: <span id="xpBoostLevel">0</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Daily Missions -->
+    <section class="card">
+      <h2>Daily Missions</h2>
+      <p id="dailyProgressLine">Loading today’s progress...</p>
+      <div id="dailyMissionsBox"></div>
+      <p class="small-text">
+        Missions reset every day. Finish them to earn extra coins.
+      </p>
+    </section>
+
+    <!-- Achievements -->
+    <section class="card">
+      <h2>Achievements</h2>
+      <p class="small-text">
+        Unlock small milestones while you play. Saved on this device.
+      </p>
+      <ul class="units-list" id="achievementsList">
+        <!-- Filled by JS -->
+      </ul>
+    </section>
+  </div>
+</main>
+
+<script src="script.js"></script>
+<!-- No extra JS needed here, game is only Falling Blocks Escape -->
+</body>
+</html>

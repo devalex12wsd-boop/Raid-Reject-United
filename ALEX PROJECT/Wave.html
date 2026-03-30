@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Waves Arena - RR United</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+  <link rel="stylesheet" href="style.css">
+
+<style>
+  :root { color-scheme: dark; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+header.topbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1000 !important;
+  background: rgba(15,23,42,0.98) !important;
+  backdrop-filter: blur(20px) !important;
+  padding: 4px 8px !important;
+}
+
+main {
+  max-width: 1100px;
+  margin: 2rem auto 3rem;
+  padding: 0 6vw;
+  flex: 1;
+  margin-top: 60px;
+}
+
+#gameContainer {
+  padding-bottom: env(safe-area-inset-bottom, 20px) !important;
+  position: relative;
+  max-width: 100%;
+  height: 85vh;
+  max-height: 700px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: radial-gradient(circle at top, rgba(129,140,248,0.18), #020617);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.75);
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#game {
+  flex: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  background: radial-gradient(circle at top, #020617, #020617 65%, #000 100%);
+  border-bottom: 1px solid #111827;
+  touch-action: none;
+}
+
+.hud, .menu, .pause-overlay, .shop-panel, .summary-panel, .orientation-hint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-bar {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  right: 0.4rem;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+.bar-wrap {
+  background: rgba(15,23,42,0.9);
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,184,0.7);
+  padding: 3px 6px;
+  min-width: 110px;
+}
+
+.bar-label {
+  font-size: 10px;
+  margin-bottom: 1px;
+  color: #9ca3af;
+}
+
+.bar-bg {
+  width: 100%;
+  height: 7px;
+  background: #020617;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg,#22c55e,#16a34a);
+  border-radius: 999px;
+}
+
+.bar-fill.stamina {
+  background: linear-gradient(90deg,#38bdf8,#0ea5e9);
+}
+
+.info-box {
+  background: rgba(15,23,42,0.9);
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,184,0.6);
+  padding: 3px 8px;
+  box-shadow: 0 0 15px rgba(15,23,42,0.9);
+}
+
+.panel {
+  pointer-events: auto;
+  background: radial-gradient(circle at top, #020617, #020617 70%, #000 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(148,163,184,0.8);
+  padding: 12px 15px;
+  min-width: 240px;
+  max-width: 90%;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.8);
+  text-align: center;
+  font-size: 13px;
+  position: relative;
+  overflow: hidden;
+}
+
+.panel h1, .panel h2 {
+  margin: 4px 0 8px;
+  font-size: 18px;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  margin: 3px 0;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(148,163,184,0.9);
+  background: linear-gradient(135deg,#0f172a,#020617);
+  color: #e5e7eb;
+  cursor: pointer;
+  font-size: 13px;
+  transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.btn:hover {
+  background: #020617;
+  box-shadow: 0 0 18px rgba(79,70,229,0.45);
+  transform: translateY(-1px);
+}
+
+.small {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.shop-row {
+  text-align: left;
+  margin: 6px 0;
+  font-size: 13px;
+}
+
+.shop-row span { display: block; }
+.shop-row .btn { margin-top: 2px; }
+
+.hidden { display: none !important; }
+
+#gameContainer .mobile-controls {
+  padding-bottom: max(env(safe-area-inset-bottom, 12px), 12px) !important;
+  margin-bottom: env(safe-area-inset-bottom, 8px) !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: end !important;
+  gap: 8px !important;
+  padding: 8px !important;
+
+  pointer-events: auto !important;
+  z-index: 10 !important;
+  touch-action: none !important;
+}
+
+/* MENU PANELS ABOVE MOBILE BUTTONS - FIX */
+#mainMenu, #shopPanel, #pauseOverlay, #summaryPanel, #dialogOverlay {
+  z-index: 1000 !important;
+  pointer-events: auto !important;
+}
+
+#mainMenu .panel, #shopPanel .panel, #pauseOverlay .panel, 
+#summaryPanel .panel, #dialogOverlay .panel {
+  pointer-events: auto !important;
+  z-index: 1001 !important;
+}
+
+/* HIDE MOBILE CONTROLS when menus open */
+#mainMenu:not(.hidden) ~ .mobile-controls,
+#shopPanel:not(.hidden) ~ .mobile-controls,
+#pauseOverlay:not(.hidden) ~ .mobile-controls,
+#summaryPanel:not(.hidden) ~ .mobile-controls {
+  display: none !important;
+}
+
+.dpad {
+  display: grid !important;
+  grid-template-columns: 56px 56px 56px;
+  grid-template-rows: 56px 56px 56px;
+  gap: 4px !important;
+  touch-action: none !important;
+}
+
+.dpad .m-btn {
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 14px !important;
+  border: 2px solid #6366f1 !important;
+  background: linear-gradient(135deg, #6366f1, #22c55e, #0f172a) !important;
+  color: #e5e7eb !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  touch-action: none !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  -webkit-tap-highlight-color: transparent !important;
+  user-select: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 4px 12px rgba(99,102,241,0.25) !important;
+}
+
+.dpad .m-btn:active {
+  background: linear-gradient(135deg, #22c55e, #6366f1, #020617) !important;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.3), 0 2px 6px rgba(34,197,94,0.5) !important;
+  transform: scale(0.95) !important;
+}
+
+.actions {
+  display: flex !important;
+  gap: 6px !important;
+  align-items: end !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  touch-action: none !important;
+}
+
+.actions .m-btn {
+  min-width: 76px !important;
+  height: 56px !important;
+  border-radius: 14px !important;
+  border: 2px solid #6366f1 !important;
+  background: linear-gradient(135deg, #6366f1, #22c55e, #0f172a) !important;
+  color: #e5e7eb !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  touch-action: none !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  line-height: 1 !important;
+  -webkit-tap-highlight-color: transparent !important;
+  user-select: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 4px 12px rgba(99,102,241,0.25) !important;
+}
+
+.actions .m-btn:active {
+  background: linear-gradient(135deg, #22c55e, #6366f1, #020617) !important;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.3), 0 2px 6px rgba(34,197,94,0.5) !important;
+  transform: scale(0.95) !important;
+}
+
+#dialogOverlay {
+  top: 20% !important;
+  align-items: flex-start !important;
+  padding-top: 2rem !important;
+  backdrop-filter: blur(5px);
+  background: radial-gradient(circle at center, rgba(15,23,42,0.85), rgba(15,23,42,0.65));
+}
+
+#titanDialog {
+  top: 1rem !important;
+  left: 1rem !important;
+  bottom: auto !important;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+#titanDialog.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#dialogOverlay .panel {
+  max-width: 320px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  transform: translateY(10px);
+  opacity: 0;
+  animation: dialogIn 0.25s ease forwards;
+}
+
+#dialogPortrait {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: radial-gradient(circle, #facc15, #b45309);
+  box-shadow: 0 0 22px rgba(250,204,21,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 22px;
+  color: #020617;
+  flex-shrink: 0;
+}
+
+@keyframes dialogIn {
+  0% { opacity: 0; transform: translateY(12px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes titanFloat {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-6px); }
+}
+
+#wavePopup {
+  position: absolute;
+  left: 50%;
+  top: 52px;
+  transform: translateX(-50%);
+  font-size: 12px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+#wavePopup.show {
+  opacity: 1;
+}
+
+#shopPanel .panel {
+  transform: scale(0.92);
+  box-shadow: 0 24px 60px rgba(129,140,248,0.55);
+  border-image: linear-gradient(135deg,#6366f1,#22c55e) 1;
+}
+
+#shopPanel .panel::before {
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:inherit;
+  background:conic-gradient(from 200deg,transparent,rgba(129,140,248,0.6),transparent 60%);
+  opacity:0.14;
+  pointer-events:none;
+}
+
+/* LANDSCAPE NAVBAR FIX - Full screen game */
+@media (orientation: landscape) and (max-height: 550px) {
+  header.topbar {
+    display: none !important;
+  }
+  
+  main {
+    margin: 0 !important;
+    padding: 4px !important;
+    margin-top: 0 !important;
+  }
+  
+  h1.page-title {
+    display: none !important;
+  }
+  
+  #gameContainer {
+    height: 100vh !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+  }
+  
+  body {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .dpad {
+    grid-template-columns: 50px 50px 50px;
+    grid-template-rows: 50px 50px 50px;
+  }
+  .dpad .m-btn {
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 16px !important;
+  }
+  .actions .m-btn {
+    min-width: 70px !important;
+    height: 50px !important;
+    font-size: 14px !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  .dpad {
+    grid-template-columns: 66px 66px 66px;
+    grid-template-rows: 66px 66px 66px;
+  }
+  .dpad .m-btn {
+    width: 66px !important;
+    height: 66px !important;
+    font-size: 20px !important;
+  }
+  .actions .m-btn {
+    min-width: 88px !important;
+    height: 66px !important;
+    font-size: 18px !important;
+  }
+}
+
+@media (orientation: landscape) {
+  #gameContainer {
+    height: 92vh !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dpad {
+    grid-template-columns: 72px 72px 72px;
+    grid-template-rows: 72px 72px 72px;
+  }
+  .dpad .m-btn {
+    width: 72px !important;
+    height: 72px !important;
+    font-size: 22px !important;
+  }
+  .actions .m-btn {
+    min-width: 100px !important;
+    height: 72px !important;
+    font-size: 20px !important;
+  }
+}
+
+@media (orientation: landscape) {
+  #orientationHint { display: none !important; }
+}
+
+/* Extra small phones */
+@media (max-height: 650px) {
+  #gameContainer .mobile-controls {
+    padding-bottom: 20px !important;
+  }
+  
+  .dpad .m-btn, .actions .m-btn {
+    width: 52px !important;
+    height: 52px !important;
+    font-size: 15px !important;
+  }
+}
+
+/* Portrait phones - Compact navbar */
+@media (max-width: 480px) and (orientation: portrait) {
+  header.topbar {
+    padding: 4px 8px !important;
+  }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">Raid Reject United</div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="main-nav" id="mainNav">
+    <a href="index.html">Home</a>
+    <a href="leaders.html">Leaders</a>
+    <a href="game.html" class="active">Game</a>
+    <a href="season-pass.html">Season Pass</a>
+    <a href="links.html">Links</a>
+    <a href="News.html">News</a>
+    <a href="story.html">Server Story</a>
+     <a href="Future.html">Server Future</a>
+  </nav>
+  <div class="coins-display">
+    Coins: <span id="coinsValue">0</span>
+  </div>
+</header>
+
+<main>
+  <section class="card game-card">
+    <h1 class="page-title">Waves Arena</h1>
+
+    <div id="gameContainer">
+      <canvas id="game" width="800" height="600"></canvas>
+
+      <div class="hud">
+        <div class="top-bar">
+          <div style="display:flex;gap:4px;align-items:center;">
+            <div class="bar-wrap" style="min-width:130px;">
+              <div class="bar-label">Health</div>
+              <div class="bar-bg"><div id="hpFill" class="bar-fill"></div></div>
+            </div>
+            <div class="bar-wrap" style="min-width:110px;">
+              <div class="bar-label">Stamina</div>
+              <div class="bar-bg"><div id="staminaFill" class="bar-fill stamina"></div></div>
+            </div>
+          </div>
+          <div class="info-box" id="waveInfo">
+            Wave: 0 | Enemies: 0 | Gold: 0
+          </div>
+        </div>
+      </div>
+
+      <div id="wavePopup" class="info-box hidden"></div>
+
+      <div id="dialogOverlay" class="hud hidden">
+        <div class="panel">
+          <div id="dialogPortrait">T</div>
+          <div style="flex:1;text-align:left;">
+            <p id="dialogText" class="small" style="margin-bottom:6px;"></p>
+            <button id="dialogNextBtn" class="btn" style="width:auto;display:inline-block;padding-inline:10px;">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="titanDialog" class="info-box hidden" style="
+        position:absolute;
+        left:10px;
+        bottom:10px;
+        max-width:260px;
+        display:flex;
+        gap:8px;
+        align-items:flex-start;
+      ">
+        <div id="titanPortraitSmall" style="
+          width:40px;height:40px;
+          border-radius:50%;
+          background:radial-gradient(circle,#facc15,#b45309);
+          box-shadow:0 0 18px rgba(250,204,21,0.75);
+          display:flex;align-items:center;justify-content:center;
+          font-weight:700;font-size:18px;color:#020617;
+          animation:titanFloat 2.4s ease-in-out infinite alternate;
+          flex-shrink:0;
+        ">T</div>
+        <p id="titanDialogText" class="small" style="margin:0;"></p>
+      </div>
+
+      <div class="mobile-controls">
+        <div class="dpad" aria-label="Directional pad">
+          <div></div>
+          <button class="m-btn" id="btnUp" data-key="ArrowUp">▲</button>
+          <div></div>
+
+          <button class="m-btn" id="btnLeft" data-key="ArrowLeft">◀</button>
+          <div></div>
+          <button class="m-btn" id="btnRight" data-key="ArrowRight">▶</button>
+
+          <div></div>
+          <button class="m-btn" id="btnDown" data-key="ArrowDown">▼</button>
+          <div></div>
+        </div>
+
+        <div class="actions">
+          <button class="m-btn" id="btnDash" data-key="Shift">Dash</button>
+          <br>
+          <button class="m-btn" id="btnAttack" data-key="Enter">Hit</button>
+          <br>
+          <button class="m-btn" id="btnPauseMobile" data-key="Escape">Pause</button>
+        </div>
+      </div>
+
+      <div id="mainMenu" class="menu">
+        <div class="panel">
+          <h1>Waves Arena</h1>
+          <p class="small">WASD or D-Pad move • Shift run • Ctrl crouch • Space dash • Enter hit • Esc pause</p>
+          <p class="small">Mobile: D-Pad + Dash + Hit + Pause buttons</p>
+          <button id="btnStart" class="btn">Start Game</button>
+          <button id="btnShop" class="btn">Shop / Upgrades</button>
+        </div>
+      </div>
+
+      <div id="pauseOverlay" class="pause-overlay hidden">
+        <div class="panel">
+          <h2>Paused</h2>
+          <p class="small">Press Esc or Resume to continue.</p>
+          <button id="btnResume" class="btn">Resume</button>
+          <button id="btnPauseShop" class="btn">Open Shop</button>
+          <button id="btnQuit" class="btn">Quit to Menu</button>
+        </div>
+      </div>
+
+      <div id="shopPanel" class="shop-panel hidden">
+        <div class="panel">
+          <h2>Upgrades Shop</h2>
+          <p class="small" id="shopGold">Gold: 0</p>
+
+          <div class="shop-row">
+            <span>Sword Damage (lvl <span id="dmgLvl">1</span>)</span>
+            <span class="small">Increase slash & dash damage.</span>
+            <button id="btnBuyDmg" class="btn">Upgrade (cost 10)</button>
+          </div>
+          <div class="shop-row">
+            <span>Max Health (lvl <span id="hpLvl">1</span>)</span>
+            <span class="small">More HP for longer runs.</span>
+            <button id="btnBuyHp" class="btn">Upgrade (cost 10)</button>
+          </div>
+          <div class="shop-row">
+            <span>Move Speed (lvl <span id="spdLvl">1</span>)</span>
+            <span class="small">Slightly faster movement.</span>
+            <button id="btnBuySpd" class="btn">Upgrade (cost 10)</button>
+          </div>
+          <div class="shop-row">
+            <span>Stamina (lvl <span id="stmLvl">1</span>)</span>
+            <span class="small">Dash more often.</span>
+            <button id="btnBuyStm" class="btn">Upgrade (cost 10)</button>
+          </div>
+
+          <button id="btnCloseShop" class="btn">Close</button>
+        </div>
+      </div>
+
+      <div id="summaryPanel" class="summary-panel hidden">
+        <div class="panel">
+          <h2>Run Summary</h2>
+          <p id="sumWaves" class="small"></p>
+          <p id="sumXp" class="small"></p>
+          <p id="sumCoins" class="small"></p>
+          <p id="sumBest" class="small"></p>
+          <button id="btnSummaryOk" class="btn">Back to Menu</button>
+        </div>
+      </div>
+
+      <div id="orientationHint" class="orientation-hint">
+        <div class="panel">
+          <strong>Rotate Device</strong>
+          <p class="small">For best experience, use landscape (rotate your phone sideways).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<audio id="sfxWave" src="wave.mp3" preload="auto"></audio>
+<audio id="sfxDialog" src="dialog.mp3" preload="auto"></audio>
+
+<script src="script.js"></script>
+<script src="game-waves.js"></script>
+
+<script>
+(() => {
+  const held = new Set();
+
+  function dispatchKey(type, key) {
+    const codeMap = {
+      ArrowUp: 'ArrowUp',
+      ArrowDown: 'ArrowDown',
+      ArrowLeft: 'ArrowLeft',
+      ArrowRight: 'ArrowRight',
+      Shift: 'ShiftLeft',
+      Enter: 'Enter',
+      Escape: 'Escape'
+    };
+
+    document.dispatchEvent(new KeyboardEvent(type, {
+      key,
+      code: codeMap[key] || key,
+      bubbles: true,
+      cancelable: true
+    }));
+  }
+
+  function bindButton(btn) {
+    if (!btn) return;
+    const key = btn.dataset.key;
+    const start = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      btn.setPointerCapture?.(e.pointerId);
+      if (held.has(key)) return;
+      held.add(key);
+      dispatchKey('keydown', key);
+    };
+
+    const end = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!held.has(key)) return;
+      held.delete(key);
+      dispatchKey('keyup', key);
+    };
+
+    btn.addEventListener('pointerdown', start, { passive: false });
+    btn.addEventListener('pointerup', end, { passive: false });
+    btn.addEventListener('pointercancel', end, { passive: false });
+    btn.addEventListener('lostpointercapture', end, { passive: false });
+
+    btn.addEventListener('contextmenu', e => e.preventDefault());
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    [
+      'btnLeft','btnRight','btnUp','btnDown',
+      'btnDash','btnAttack','btnPauseMobile'
+    ].forEach(id => bindButton(document.getElementById(id)));
+  });
+
+  window.addEventListener('blur', () => {
+    held.forEach(key => dispatchKey('keyup', key));
+    held.clear();
+  });
+})();
+</script>
+</body>
+</html>

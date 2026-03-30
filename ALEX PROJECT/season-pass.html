@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Raid Reject United - Season Pass</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">Raid Reject United</div>
+
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="main-nav" id="mainNav">
+    <a href="index.html" >Home</a>
+    <a href="leaders.html">Leaders</a>
+    <a href="game.html">Game</a>
+    <a href="season-pass.html" class="active">Season Pass</a>
+    <a href="links.html">Links</a>
+    <a href="News.html">News</a>
+    <a href="story.html">Server Story</a>
+     <a href="Future.html">Server Future</a>
+  </nav>
+
+  <div class="coins-display">
+    <span>Coins:</span>
+    <span id="coinsValue">0</span>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">Season Pass</h1>
+
+  <section class="card">
+    <p>
+      20 levels. XP is hard to get from the games, so every level matters.
+      Early levels give coins, mid levels unlock cosmetics, Level 10 unlocks SKIBID CUBE, and Level 20 unlocks ABD Cube.
+    </p>
+
+    <div class="pass-progress">
+      <div class="pass-info">
+        <p>Player ID: <span id="playerIdPass">...</span></p>
+        <p>Season XP: <span id="seasonXp">0</span> / <span id="seasonXpMax">2000</span></p>
+        <p>Level: <span id="seasonLevel">1</span> / 20</p>
+      </div>
+      <div class="pass-bar">
+        <div id="passBarFill" class="pass-bar-fill"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card pass-grid">
+    <!-- 1–5 -->
+    <div class="pass-level" data-level="1" data-coins="10" data-xp-req="100">
+      <h2>Level 1</h2>
+      <p>10 Coins</p>
+      <p class="xp-req">Need 100 XP</p>
+    </div>
+    <div class="pass-level" data-level="2" data-coins="15" data-xp-req="200">
+      <h2>Level 2</h2>
+      <p>15 Coins</p>
+      <p class="xp-req">Need 200 XP</p>
+    </div>
+    <div class="pass-level" data-level="3" data-coins="20" data-xp-req="300">
+      <h2>Level 3</h2>
+      <p>20 Coins</p>
+      <p class="xp-req">Need 300 XP</p>
+    </div>
+    <div class="pass-level" data-level="4" data-xp-req="400">
+      <h2>Level 4</h2>
+      <p>Unlock Smile Cube</p>
+      <p class="xp-req">Need 400 XP</p>
+    </div>
+    <div class="pass-level" data-level="5" data-xp-req="500">
+      <h2>Level 5</h2>
+      <p>Unlock Light Blue BG</p>
+      <p class="xp-req">Need 500 XP</p>
+    </div>
+
+    <!-- 6–10 -->
+    <div class="pass-level" data-level="6" data-xp-req="600">
+      <h2>Level 6</h2>
+      <p>Discord Role: <strong>Try harder</strong></p>
+      <p class="xp-req">Need 600 XP</p>
+    </div>
+    <div class="pass-level" data-level="7" data-coins="30" data-xp-req="700">
+      <h2>Level 7</h2>
+      <p>30 Coins</p>
+      <p class="xp-req">Need 700 XP</p>
+    </div>
+    <div class="pass-level" data-level="8" data-xp-req="800">
+      <h2>Level 8</h2>
+      <p>Unlock Light Green BG</p>
+      <p class="xp-req">Need 800 XP</p>
+    </div>
+    <div class="pass-level" data-level="9" data-coins="40" data-xp-req="900">
+      <h2>Level 9</h2>
+      <p>40 Coins</p>
+      <p class="xp-req">Need 900 XP</p>
+    </div>
+    <div class="pass-level" data-level="10" data-xp-req="1000">
+      <h2>Level 10</h2>
+      <p>Exclusive SKIBID CUBE</p>
+      <p class="xp-req">Need 1000 XP</p>
+      <button class="primary-btn claim-btn" data-reward="cube-skin-10">Claim SKIBID CUBE</button>
+    </div>
+
+    <!-- 11–15 -->
+    <div class="pass-level" data-level="11" data-coins="60" data-xp-req="1100">
+      <h2>Level 11</h2>
+      <p>60 Coins</p>
+      <p class="xp-req">Need 1100 XP</p>
+    </div>
+    <div class="pass-level" data-level="12" data-coins="70" data-xp-req="1200">
+      <h2>Level 12</h2>
+      <p>70 Coins</p>
+      <p class="xp-req">Need 1200 XP</p>
+    </div>
+    <div class="pass-level" data-level="13" data-coins="80" data-xp-req="1300">
+      <h2>Level 13</h2>
+      <p>80 Coins</p>
+      <p class="xp-req">Need 1300 XP</p>
+    </div>
+    <div class="pass-level" data-level="14" data-coins="90" data-xp-req="1400">
+      <h2>Level 14</h2>
+      <p>90 Coins</p>
+      <p class="xp-req">Need 1400 XP</p>
+    </div>
+    <div class="pass-level" data-level="15" data-coins="100" data-xp-req="1500">
+      <h2>Level 15</h2>
+      <p>100 Coins</p>
+      <p class="xp-req">Need 1500 XP</p>
+    </div>
+
+    <!-- 16–20 -->
+    <div class="pass-level" data-level="16" data-coins="110" data-xp-req="1600">
+      <h2>Level 16</h2>
+      <p>110 Coins</p>
+      <p class="xp-req">Need 1600 XP</p>
+    </div>
+    <div class="pass-level" data-level="17" data-coins="120" data-xp-req="1700">
+      <h2>Level 17</h2>
+      <p>120 Coins</p>
+      <p class="xp-req">Need 1700 XP</p>
+    </div>
+    <div class="pass-level" data-level="18" data-coins="130" data-xp-req="1800">
+      <h2>Level 18</h2>
+      <p>130 Coins</p>
+      <p class="xp-req">Need 1800 XP</p>
+    </div>
+    <div class="pass-level" data-level="19" data-coins="140" data-xp-req="1900">
+      <h2>Level 19</h2>
+      <p>140 Coins</p>
+      <p class="xp-req">Need 1900 XP</p>
+    </div>
+    <div class="pass-level" data-level="20" data-xp-req="2000">
+      <h2>Level 20</h2>
+      <p>Exclusive ABD Cube</p>
+      <p class="xp-req">Need 2000 XP</p>
+      <button class="primary-btn claim-btn" data-reward="cube-skin-20">Claim ABD Cube</button>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

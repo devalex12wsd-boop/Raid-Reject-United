@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RRU Admin Tools</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #050712;
+      --card: rgba(15, 20, 40, 0.95);
+      --accent: #4ade80;
+      --accent-soft: rgba(74, 222, 128, 0.15);
+      --danger: #f97373;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: rgba(148, 163, 184, 0.3);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 50%, #000 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.8);
+      padding: 24px 22px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -120px;
+      background:
+        radial-gradient(circle at 0 0, rgba(74, 222, 128, 0.11), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(56, 189, 248, 0.09), transparent 55%);
+      mix-blend-mode: screen;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+    .header {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 18px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.4));
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #4ade80 0, #166534 60%, transparent 100%);
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.9);
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0;
+      letter-spacing: 0.04em;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .player-id {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .player-id span {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+    .form {
+      position: relative;
+      z-index: 1;
+      margin-top: 18px;
+      display: grid;
+      gap: 14px;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 9px 11px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    button {
+      flex: 1;
+      border-radius: 999px;
+      border: none;
+      font-size: 13px;
+      padding: 9px 0;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #02120a;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(34, 197, 94, 0.45);
+    }
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text);
+    }
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.9);
+    }
+    button:active {
+      transform: translateY(1px);
+      box-shadow: none;
+    }
+    input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+    }
+    input::placeholder {
+      color: rgba(148, 163, 184, 0.7);
+    }
+    .hint {
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .status {
+      margin-top: 10px;
+      font-size: 12px;
+      min-height: 18px;
+    }
+    .status.ok {
+      color: #4ade80;
+    }
+    .status.err {
+      color: var(--danger);
+    }
+    .footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      padding-top: 8px;
+      font-size: 11px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .footer span {
+      color: #f97316;
+    }
+  </style>
+</head>
+<body>
+  <!-- LOCK SCREEN -->
+  <div id="lock-screen" class="card">
+    <div class="header">
+      <div class="pill">
+        <span class="pill-dot"></span>
+        RRU SECURED
+      </div>
+      <h1>Access Required</h1>
+      <p class="subtitle">Enter owner code to unlock admin tools.</p>
+    </div>
+
+    <div class="form">
+      <div class="field">
+        <label for="access-code">Owner Code</label>
+        <input id="access-code" type="password" placeholder="Type access code">
+        <div class="actions">
+          <button class="btn-primary" id="unlock-btn">Unlock</button>
+        </div>
+        <p class="hint">This page is hidden and not linked in navigation.</p>
+      </div>
+      <div id="lock-status" class="status"></div>
+    </div>
+
+    <div class="footer">
+      Made with love by <span>Alexander</span>
+    </div>
+  </div>
+
+  <!-- ADMIN CARD -->
+  <div id="admin-card" class="card" style="display:none;">
+    <div class="header">
+      <div class="pill">
+        <span class="pill-dot"></span>
+        RRU HIDDEN ADMIN
+      </div>
+      <h1>Season & Coins Console</h1>
+      <p class="subtitle">Local tools for testing. Does not sync to other devices.</p>
+      <p class="player-id">
+        Current Player ID:
+        <span id="player-id">…</span>
+      </p>
+    </div>
+
+    <div class="form">
+      <div class="field">
+        <label for="xp-amount">Season XP</label>
+        <input id="xp-amount" type="number" placeholder="Enter XP amount, e.g. 1500">
+        <div class="actions">
+          <button class="btn-primary" id="set-xp">Set XP</button>
+          <button class="btn-secondary" id="add-xp">Add XP</button>
+        </div>
+        <p class="hint">Uses key <code>rru_seasonXp</code> in this browser.</p>
+      </div>
+
+      <div class="field">
+        <label for="coin-amount">Coins</label>
+        <input id="coin-amount" type="number" placeholder="Enter coin amount, e.g. 500">
+        <div class="actions">
+          <button class="btn-primary" id="set-coins">Set Coins</button>
+          <button class="btn-secondary" id="add-coins">Add Coins</button>
+        </div>
+        <p class="hint">Uses key <code>rru_coins</code> in this browser.</p>
+      </div>
+
+      <div id="status" class="status"></div>
+    </div>
+
+    <div class="footer">
+      Made with love by <span>Alexander</span>
+    </div>
+  </div>
+
+  <script>
+    const ACCESS_CODE = 'skellybigass';
+
+    const lockScreen = document.getElementById('lock-screen');
+    const adminCard = document.getElementById('admin-card');
+    const lockStatus = document.getElementById('lock-status');
+    const accessInput = document.getElementById('access-code');
+    const unlockBtn = document.getElementById('unlock-btn');
+
+    function showLockError(msg) {
+      lockStatus.textContent = msg;
+      lockStatus.className = 'status err';
+    }
+
+    function tryUnlock() {
+      const value = (accessInput.value || '').trim();
+      if (value === ACCESS_CODE) {
+        lockScreen.style.display = 'none';
+        adminCard.style.display = 'block';
+        initAdminTools();
+      } else {
+        showLockError('Wrong code. Try again.');
+      }
+    }
+
+    unlockBtn.addEventListener('click', tryUnlock);
+    accessInput.addEventListener('keyup', (e) => {
+      if (e.key === 'Enter') tryUnlock();
+    });
+
+    // --- ADMIN TOOLS LOGIC ---
+    function getOrCreatePlayerId() {
+      let id = localStorage.getItem('rru_playerId');
+      if (!id) {
+        id = 'RRU-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        localStorage.setItem('rru_playerId', id);
+      }
+      return id;
+    }
+
+    function initAdminTools() {
+      const playerIdSpan = document.getElementById('player-id');
+      playerIdSpan.textContent = getOrCreatePlayerId();
+
+      const statusEl = document.getElementById('status');
+      function setStatus(msg, ok = true) {
+        statusEl.textContent = msg;
+        statusEl.className = 'status ' + (ok ? 'ok' : 'err');
+      }
+
+      function safeParseInt(value) {
+        const n = parseInt(value, 10);
+        return isNaN(n) ? 0 : n;
+      }
+
+      document.getElementById('set-xp').addEventListener('click', () => {
+        const amount = safeParseInt(document.getElementById('xp-amount').value);
+        if (amount < 0) return setStatus('XP cannot be negative.', false);
+        localStorage.setItem('rru_seasonXp', String(amount));
+        setStatus('Season XP set to ' + amount + '. Refresh main site to see it.');
+      });
+
+      document.getElementById('add-xp').addEventListener('click', () => {
+        const amount = safeParseInt(document.getElementById('xp-amount').value);
+        const current = safeParseInt(localStorage.getItem('rru_seasonXp') || '0');
+        const next = current + amount;
+        localStorage.setItem('rru_seasonXp', String(next));
+        setStatus('Added ' + amount + ' XP. New total: ' + next + '.');
+      });
+
+      document.getElementById('set-coins').addEventListener('click', () => {
+        const amount = safeParseInt(document.getElementById('coin-amount').value);
+        if (amount < 0) return setStatus('Coins cannot be negative.', false);
+        localStorage.setItem('rru_coins', String(amount));
+        setStatus('Coins set to ' + amount + '.');
+      });
+
+      document.getElementById('add-coins').addEventListener('click', () => {
+        const amount = safeParseInt(document.getElementById('coin-amount').value);
+        const current = safeParseInt(localStorage.getItem('rru_coins') || '0');
+        const next = current + amount;
+        localStorage.setItem('rru_coins', String(next));
+        setStatus('Added ' + amount + ' coins. New total: ' + next + '.');
+      });
+    }
+  </script>
+</body>
+</html>
